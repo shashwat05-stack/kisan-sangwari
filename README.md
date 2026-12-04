@@ -120,16 +120,6 @@ npm run preview
 ### Demo login
 Use any mobile number and the demo OTP **`123456`**.
 
-## Environment Variables
-
-The app runs without any keys, and AI features fall back to a demo simulation. To use the real Gemini API, create a `.env` file:
-
-```env
-GEMINI_API_KEY=your_key_here
-```
-
-> ⚠️ Never put a secret key in a variable that starts with `VITE_`. Those values are bundled into the browser code and can be read by anyone. Call Gemini from a server-side function instead.
-
 ## Project Structure
 
 ```
@@ -177,12 +167,6 @@ Every push to the `main` branch triggers a new production deployment.
 - Payments, OTP, KYC and notifications are simulated.
 - Browser speech recognition does not natively support Chhattisgarhi, so voice commands use Hindi recognition with keyword mapping.
 - Crop and fertiliser advice from Fasal Doctor AI is **advisory only**; farmers should confirm dosages with their local agriculture officer or KVK before spraying.
-
-## Author
-
-**Shashwat**
-B.Tech Computer Science Engineering, Shri Shankaracharya Technical Campus (SSTC), Bhilai
-GitHub: [@shashwat05-stack](https://github.com/shashwat05-stack)
 
 ---
 
