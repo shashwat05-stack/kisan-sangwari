@@ -5,12 +5,22 @@ function storageKey(name) {
 }
 
 export function readLocalValue(name, fallback) {
-  const raw = window.localStorage.getItem(storageKey(name));
-  return raw === null ? fallback : JSON.parse(raw);
+  if (typeof window === "undefined") return fallback;
+  try {
+    const raw = window.localStorage.getItem(storageKey(name));
+    return raw === null ? fallback : JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
 }
 
 export function writeLocalValue(name, value) {
-  window.localStorage.setItem(storageKey(name), JSON.stringify(value));
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(storageKey(name), JSON.stringify(value));
+  } catch (error) {
+    console.error(`Failed to write local value "${name}":`, error);
+  }
 }
 
 export function readLocalRecords(name) {

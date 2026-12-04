@@ -1,5 +1,4 @@
-// Cloudflare Worker entry — TanStack Start server handler.
-import { createStartHandler, defaultStreamHandler } from "@tanstack/react-start/server";
+import { createServerEntry, createStartHandler, defaultStreamHandler } from "@tanstack/react-start/server";
 import { recordRouteError } from "@/lib/error-capture.server";
 
 const handler = createStartHandler((ctx) => {
@@ -9,4 +8,4 @@ const handler = createStartHandler((ctx) => {
   return defaultStreamHandler(ctx);
 });
 
-export default { fetch: handler };
+export default createServerEntry({ fetch: handler });
